@@ -10,9 +10,7 @@ interface Student {
   id: string;
   name: string;
   totalScore: number;
-  weeklyScores: number[];
   rank: number;
-  trend: 'up' | 'down' | 'stable';
 }
 
 const Index = () => {
@@ -38,11 +36,6 @@ const Index = () => {
       Rank: student.rank,
       Name: student.name,
       'Total Score': student.totalScore,
-      'Week 1': student.weeklyScores[0] || 0,
-      'Week 2': student.weeklyScores[1] || 0,
-      'Week 3': student.weeklyScores[2] || 0,
-      'Week 4': student.weeklyScores[3] || 0,
-      'Week 5': student.weeklyScores[4] || 0,
     }));
 
     const csvContent = [

@@ -1,17 +1,17 @@
+import { instituteConfig } from '@/config/instituteConfig';
+
 // Google Sheets API configuration
-const GOOGLE_SHEETS_API_KEY = import.meta.env.VITE_GOOGLE_SHEETS_API_KEY;
-const PLUS_ONE_SHEET_ID = import.meta.env.VITE_GOOGLE_SHEET_PLUS_ONE_ID;
-const PLUS_TWO_SHEET_ID = import.meta.env.VITE_GOOGLE_SHEET_PLUS_TWO_ID;
-const PLUS_ONE_RANGE = import.meta.env.VITE_GOOGLE_SHEET_PLUS_ONE_RANGE || 'E6!A2:B59';
-const PLUS_TWO_RANGE = import.meta.env.VITE_GOOGLE_SHEET_PLUS_TWO_RANGE || 'E6!A2:B59';
+const GOOGLE_SHEETS_API_KEY = instituteConfig.googleSheets.apiKey;
+const PLUS_ONE_SHEET_ID = instituteConfig.googleSheets.plusOneSheetId;
+const PLUS_TWO_SHEET_ID = instituteConfig.googleSheets.plusTwoSheetId;
+const PLUS_ONE_RANGE = instituteConfig.googleSheets.plusOneRange;
+const PLUS_TWO_RANGE = instituteConfig.googleSheets.plusTwoRange;
 
 export interface Student {
   id: string;
   name: string;
   totalScore: number;
-  weeklyScores: number[];
   rank: number;
-  trend: 'up' | 'down' | 'stable';
 }
 
 export interface StudentChapterDetails {
@@ -101,18 +101,13 @@ export const fetchGoogleSheetsData = async (classType: 'plus-one' | 'plus-two'):
           
           if (!name || name.toString().trim() === '') return null; // Skip empty rows
           
-          // Since we only need name and total, set weekly scores to zeros
-          const weeklyScores = [0, 0, 0, 0, 0]; // All zeros since we only have total
-          
           const total = parseFloat(totalScore) || 0;
           
           return {
             id: `${classType}-${index + 1}`,
             name: name.toString().trim(),
-            weeklyScores,
             totalScore: total,
             rank: 0, // Will be calculated after sorting
-            trend: 'stable' as const, // Will be calculated based on previous data
           };
 
         } catch (error) {
@@ -126,21 +121,6 @@ export const fetchGoogleSheetsData = async (classType: 'plus-one' | 'plus-two'):
     students.sort((a, b) => b.totalScore - a.totalScore);
     students.forEach((student, index) => {
       student.rank = index + 1;
-    });
-
-    // Calculate trends (simplified - you might want to store previous data for accurate trends)
-    students.forEach(student => {
-      const scores = student.weeklyScores;
-      if (scores.length >= 2) {
-        const recent = scores.slice(-2);
-        if (recent[1] > recent[0]) {
-          student.trend = 'up';
-        } else if (recent[1] < recent[0]) {
-          student.trend = 'down';
-        } else {
-          student.trend = 'stable';
-        }
-      }
     });
 
     return students;

@@ -1,0 +1,34 @@
+{
+  "instituteName": "Inspire The Pioneer",
+  "instituteTagline": "Weekly Examination Leaderboard",
+  "logo": {
+    "path": "/logo.png",
+    "alt": "Institute Logo",
+    "width": 120,
+    "height": 120
+  },
+  "branding": {
+    "primaryColor": "#FFFFFF",
+    "accentColor": "#FCD34D",
+    "backgroundColor": "#000000"
+  },
+  "googleSheets": {
+    "apiKey": "AIzaSyDwoIjPNFJ9ZwzcVbHJTY2NzrHevQQlB84",
+    "plusOneSheetId": "1pNVvIKe4vrDBz53hp_mcBRD5DiVvyKPjTrVgKszOQdM",
+    "plusTwoSheetId": "1X-BvNlAP6k9GBn-RrTgcVMd7ste4nPfouxcNi7E1bAA",
+    "plusOneRange": "E6!A2:B59",
+    "plusTwoRange": "E6!A2:B74"
+  },
+  "features": {
+    "showPlusOne": true,
+    "showPlusTwo": true,
+    "enableExport": true,
+    "enableSearch": true,
+    "enableChapterDetails": true
+  },
+  "contact": {
+    "email": "",
+    "phone": "",
+    "website": ""
+  }
+}

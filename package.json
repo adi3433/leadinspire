@@ -8,7 +8,10 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "generate": "node scripts/generate-institute.js",
+    "generate:example": "node scripts/generate-institute.js institutes/example-academy.json",
+    "generate:all": "node scripts/generate-all-institutes.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

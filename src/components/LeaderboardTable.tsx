@@ -1,4 +1,4 @@
-import { Trophy, Medal, Award, Star, TrendingUp } from 'lucide-react';
+import { Trophy, Medal, Award, Star } from 'lucide-react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -8,9 +8,7 @@ interface Student {
   id: string;
   name: string;
   totalScore: number;
-  weeklyScores: number[];
   rank: number;
-  trend: 'up' | 'down' | 'stable';
 }
 
 interface LeaderboardTableProps {
@@ -64,17 +62,6 @@ const LeaderboardTable = ({ students, searchQuery, classType }: LeaderboardTable
     }
   };
 
-  const getTrendIcon = (trend: string) => {
-    switch (trend) {
-      case 'up':
-        return <TrendingUp className="h-4 w-4 text-green-400" />;
-      case 'down':
-        return <TrendingUp className="h-4 w-4 text-red-400 rotate-180" />;
-      default:
-        return null;
-    }
-  };
-
   const getRankStyles = (rank: number) => {
     switch (rank) {
       case 1:
@@ -118,26 +105,6 @@ const LeaderboardTable = ({ students, searchQuery, classType }: LeaderboardTable
                 {student.totalScore}
               </div>
             </div>
-
-            {/* Bottom Row - Weekly Scores - Hide if all zeros */}
-            {student.weeklyScores.some(score => score > 0) && (
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span>Weekly Scores</span>
-                  {getTrendIcon(student.trend)}
-                </div>
-                <div className="flex items-center gap-1">
-                  {student.weeklyScores.map((score, weekIndex) => (
-                    <div
-                      key={weekIndex}
-                      className="glass-intense rounded-md px-2 py-1 text-xs font-medium min-w-[35px] text-center"
-                    >
-                      {score}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Desktop Layout */}
@@ -153,34 +120,14 @@ const LeaderboardTable = ({ students, searchQuery, classType }: LeaderboardTable
                 </span>
               </div>
               <div className="flex items-center justify-between w-full">
-                <div className="flex items-center gap-4">
-                  <h3 className="text-xl font-semibold text-white">
-                    {student.name}
-                  </h3>
-                  <div className="text-sm text-gray-400">
-                    {getTrendIcon(student.trend)}
-                  </div>
-                </div>
+                <h3 className="text-xl font-semibold text-white">
+                  {student.name}
+                </h3>
                 <div className="text-2xl font-bold text-yellow-300">
                   {student.totalScore}
                 </div>
               </div>
             </div>
-
-            {/* Weekly Scores - Hide if all zeros */}
-            {student.weeklyScores.some(score => score > 0) && (
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-400 mr-2">Weekly:</span>
-                {student.weeklyScores.map((score, weekIndex) => (
-                  <div
-                    key={weekIndex}
-                    className="bg-gray-700/50 rounded-lg px-3 py-2 text-sm font-medium min-w-[50px] text-center text-white border border-gray-600/30"
-                  >
-                    {score}
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         </div>
       ))}

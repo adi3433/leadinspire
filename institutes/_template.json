@@ -1,0 +1,35 @@
+{
+  "instituteName": "Your Institute Name",
+  "instituteTagline": "Your Institute Tagline",
+  "logo": {
+    "sourcePath": "logos/your-logo.png",
+    "path": "/logo.png",
+    "alt": "Institute Logo",
+    "width": 120,
+    "height": 120
+  },
+  "branding": {
+    "primaryColor": "#FFFFFF",
+    "accentColor": "#FCD34D",
+    "backgroundColor": "#000000"
+  },
+  "googleSheets": {
+    "apiKey": "",
+    "plusOneSheetId": "",
+    "plusTwoSheetId": "",
+    "plusOneRange": "E6!A2:B59",
+    "plusTwoRange": "E6!A2:B74"
+  },
+  "features": {
+    "showPlusOne": true,
+    "showPlusTwo": true,
+    "enableExport": true,
+    "enableSearch": true,
+    "enableChapterDetails": true
+  },
+  "contact": {
+    "email": "",
+    "phone": "",
+    "website": ""
+  }
+}

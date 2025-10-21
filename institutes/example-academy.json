@@ -1,0 +1,35 @@
+{
+  "instituteName": "Example Academy",
+  "instituteTagline": "Excellence in Education",
+  "logo": {
+    "sourcePath": "logos/example-academy.png",
+    "path": "/logo.png",
+    "alt": "Example Academy Logo",
+    "width": 120,
+    "height": 120
+  },
+  "branding": {
+    "primaryColor": "#FFFFFF",
+    "accentColor": "#FCD34D",
+    "backgroundColor": "#000000"
+  },
+  "googleSheets": {
+    "apiKey": "YOUR_GOOGLE_API_KEY_HERE",
+    "plusOneSheetId": "YOUR_PLUS_ONE_SHEET_ID_HERE",
+    "plusTwoSheetId": "YOUR_PLUS_TWO_SHEET_ID_HERE",
+    "plusOneRange": "E6!A2:B59",
+    "plusTwoRange": "E6!A2:B74"
+  },
+  "features": {
+    "showPlusOne": true,
+    "showPlusTwo": true,
+    "enableExport": true,
+    "enableSearch": true,
+    "enableChapterDetails": true
+  },
+  "contact": {
+    "email": "info@exampleacademy.com",
+    "phone": "+91 1234567890",
+    "website": "https://exampleacademy.com"
+  }
+}

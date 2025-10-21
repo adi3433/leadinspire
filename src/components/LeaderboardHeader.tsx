@@ -1,6 +1,7 @@
 import { Search, Download, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { instituteConfig } from '@/config/instituteConfig';
 
 interface LeaderboardHeaderProps {
   selectedClass: 'plus-one' | 'plus-two';
@@ -27,11 +28,22 @@ const LeaderboardHeader = ({
     <div className="bg-gray-900/50 backdrop-blur-sm rounded-2xl p-4 sm:p-6 lg:p-8 mb-6 sm:mb-8 animate-slide-up border border-gray-700/50 shadow-2xl">
       {/* Title Section */}
       <div className="text-center mb-6 sm:mb-8">
+        {instituteConfig.logo.path && (
+          <img 
+            src={instituteConfig.logo.path} 
+            alt={instituteConfig.logo.alt}
+            className="mx-auto mb-4 object-contain"
+            style={{ 
+              maxWidth: `${instituteConfig.logo.width}px`, 
+              maxHeight: `${instituteConfig.logo.height}px` 
+            }}
+          />
+        )}
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 text-white">
-          Inspire The Pioneer
+          {instituteConfig.instituteName}
         </h1>
         <p className="text-lg sm:text-xl text-gray-300 font-medium">
-          Weekly Examination Leaderboard
+          {instituteConfig.instituteTagline}
         </p>
         <div className="w-24 h-1 bg-white mx-auto mt-4 rounded-full"></div>
       </div>

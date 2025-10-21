@@ -1,0 +1,35 @@
+{
+  "instituteName": "Indian Institute of Information Technology kottayam",
+  "instituteTagline": "all is well",
+  "logo": {
+    "sourcePath": "logos/indian-institute-of-information-technology-kottayam.png",
+    "path": "/logo.png",
+    "alt": "Indian Institute of Information Technology kottayam Logo",
+    "width": 120,
+    "height": 120
+  },
+  "branding": {
+    "primaryColor": "#FFFFFF",
+    "accentColor": "#FCD34D",
+    "backgroundColor": "#000000"
+  },
+  "googleSheets": {
+    "apiKey": "AIzaSyCbSW3VG0sqXsIZOl_QvCtCl21VjsU4JPw",
+    "plusOneSheetId": "1I9A8c1e-r40q9LmEK7_cL9rynY81wJmuUxoImuVckkw",
+    "plusTwoSheetId": "13sR4Ee73Pdfo7lQfhFcv-aAt84dUWrjkns0aaHa3iwU",
+    "plusOneRange": "E6!A2:B59",
+    "plusTwoRange": "E6!A2:B74"
+  },
+  "features": {
+    "showPlusOne": true,
+    "showPlusTwo": true,
+    "enableExport": true,
+    "enableSearch": true,
+    "enableChapterDetails": true
+  },
+  "contact": {
+    "email": "lethamadhu4@gmail.com",
+    "phone": "(906) 173-7021",
+    "website": ""
+  }
+}

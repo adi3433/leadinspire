@@ -22,3 +22,21 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files (contains sensitive API keys)
+.env
+.env.local
+.env.production
+.env.development
+
+# Generated builds
+builds/
+
+# Institute-specific files (optional - uncomment if you want to keep configs private)
+# institutes/*.json
+# !institutes/_template.json
+# !institutes/example-academy.json
+
+# Logos (optional - uncomment if logos are proprietary)
+# logos/*
+# !logos/.gitkeep
